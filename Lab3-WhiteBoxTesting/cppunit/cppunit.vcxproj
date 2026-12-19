@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{338B9353-C5CC-FCA6-A584-73425CEDD569}</ProjectGuid>
+    <RootNamespace>cppunit</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)lib\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>cppunitd</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)lib\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>cppunit</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\cppunit\AdditionalMessage.cpp" />
+    <ClCompile Include="src\cppunit\Asserter.cpp" />
+    <ClCompile Include="src\cppunit\BriefTestProgressListener.cpp" />
+    <ClCompile Include="src\cppunit\CompilerOutputter.cpp" />
+    <ClCompile Include="src\cppunit\DefaultProtector.cpp" />
+    <ClCompile Include="src\cppunit\DynamicLibraryManager.cpp" />
+    <ClCompile Include="src\cppunit\DynamicLibraryManagerException.cpp" />
+    <ClCompile Include="src\cppunit\Exception.cpp" />
+    <ClCompile Include="src\cppunit\Message.cpp" />
+    <ClCompile Include="src\cppunit\PlugInManager.cpp" />
+    <ClCompile Include="src\cppunit\PlugInParameters.cpp" />
+    <ClCompile Include="src\cppunit\Protector.cpp" />
+    <ClCompile Include="src\cppunit\ProtectorChain.cpp" />
+    <ClCompile Include="src\cppunit\RepeatedTest.cpp" />
+    <ClCompile Include="src\cppunit\ShlDynamicLibraryManager.cpp" />
+    <ClCompile Include="src\cppunit\SourceLine.cpp" />
+    <ClCompile Include="src\cppunit\StringTools.cpp" />
+    <ClCompile Include="src\cppunit\SynchronizedObject.cpp" />
+    <ClCompile Include="src\cppunit\Test.cpp" />
+    <ClCompile Include="src\cppunit\TestAssert.cpp" />
+    <ClCompile Include="src\cppunit\TestCase.cpp" />
+    <ClCompile Include="src\cppunit\TestCaseDecorator.cpp" />
+    <ClCompile Include="src\cppunit\TestComposite.cpp" />
+    <ClCompile Include="src\cppunit\TestDecorator.cpp" />
+    <ClCompile Include="src\cppunit\TestFactoryRegistry.cpp" />
+    <ClCompile Include="src\cppunit\TestFailure.cpp" />
+    <ClCompile Include="src\cppunit\TestLeaf.cpp" />
+    <ClCompile Include="src\cppunit\TestNamer.cpp" />
+    <ClCompile Include="src\cppunit\TestPath.cpp" />
+    <ClCompile Include="src\cppunit\TestPlugInDefaultImpl.cpp" />
+    <ClCompile Include="src\cppunit\TestResult.cpp" />
+    <ClCompile Include="src\cppunit\TestResultCollector.cpp" />
+    <ClCompile Include="src\cppunit\TestRunner.cpp" />
+    <ClCompile Include="src\cppunit\TestSetUp.cpp" />
+    <ClCompile Include="src\cppunit\TestSuccessListener.cpp" />
+    <ClCompile Include="src\cppunit\TestSuite.cpp" />
+    <ClCompile Include="src\cppunit\TestSuiteBuilderContext.cpp" />
+    <ClCompile Include="src\cppunit\TextOutputter.cpp" />
+    <ClCompile Include="src\cppunit\TextTestProgressListener.cpp" />
+    <ClCompile Include="src\cppunit\TextTestResult.cpp" />
+    <ClCompile Include="src\cppunit\TextTestRunner.cpp" />
+    <ClCompile Include="src\cppunit\TypeInfoHelper.cpp" />
+    <ClCompile Include="src\cppunit\UnixDynamicLibraryManager.cpp" />
+    <ClCompile Include="src\cppunit\Win32DynamicLibraryManager.cpp" />
+    <ClCompile Include="src\cppunit\XmlDocument.cpp" />
+    <ClCompile Include="src\cppunit\XmlElement.cpp" />
+    <ClCompile Include="src\cppunit\XmlOutputter.cpp" />
+    <ClCompile Include="src\cppunit\XmlOutputterHook.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\cppunit\DefaultProtector.h" />
+    <ClInclude Include="src\cppunit\ProtectorChain.h" />
+    <ClInclude Include="src\cppunit\ProtectorContext.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
